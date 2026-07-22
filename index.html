@@ -45,6 +45,7 @@
       color: var(--white);
       font-family: "Poppins", "Segoe UI", sans-serif;
       overflow: hidden;
+      cursor: none;
     }
 
     .screen {
@@ -63,16 +64,6 @@
 
     .display {
       font-family: "Baloo 2", "Poppins", sans-serif;
-    }
-
-    /* ---------- Layar pilih outlet ---------- */
-    #setup {
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3vh;
-      text-align: center;
-      padding: 24px;
     }
 
     .logo-title {
@@ -99,152 +90,6 @@
       box-shadow: 0 7px 0 rgba(24, 55, 122, .34);
       display: inline-block;
       transform: rotate(-1.8deg);
-    }
-
-    .setup-card {
-      background: var(--white);
-      color: var(--ink);
-      border-radius: 26px;
-      padding: 42px 48px 48px;
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-      align-items: center;
-      box-shadow: 0 10px 0 rgba(29, 79, 184, .35);
-      width: min(1520px, calc(100% - 160px));
-    }
-
-    .setup-card label {
-      font-family: "Baloo 2", "Poppins", sans-serif;
-      font-weight: 800;
-      font-size: 32px;
-      line-height: 1;
-      color: var(--blue-deep);
-    }
-
-    .outlet-list {
-      width: 100%;
-      max-height: 380px;
-      overflow-y: auto;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 18px;
-      padding: 8px;
-      scroll-padding: 12px;
-    }
-    
-    .outlet-list::-webkit-scrollbar {
-      width: 10px;
-    }
-    
-    .outlet-list::-webkit-scrollbar-track {
-      background: #EAF1FF;
-      border-radius: 999px;
-    }
-    
-    .outlet-list::-webkit-scrollbar-thumb {
-      background: rgba(54, 124, 233, 0.3);
-      border-radius: 999px;
-      border: 2px solid var(--white);
-    }
-    
-    .outlet-list::-webkit-scrollbar-thumb:hover {
-      background: rgba(54, 124, 233, 0.5);
-    }
-
-    .select-opt {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: 100%;
-      min-height: 82px;
-      font-family: "Poppins", sans-serif;
-      font-weight: 700;
-      font-size: 21px;
-      line-height: 1.15;
-      color: var(--white);
-      background: var(--blue-2);
-      border: 3px solid transparent;
-      border-radius: 14px;
-      padding: 12px 16px;
-      cursor: pointer;
-      text-align: center;
-      transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease;
-    }
-
-    .select-opt:nth-child(3n + 2) {
-      background: var(--pink-2);
-    }
-
-    .select-opt:nth-child(3n) {
-      background: var(--yellow);
-      color: var(--blue-deep);
-    }
-
-    .select-opt:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 0 rgba(29, 79, 184, .22);
-    }
-
-    .select-opt:focus {
-      background: var(--blue-deep);
-      color: var(--white);
-      outline: 6px solid var(--yellow);
-      outline-offset: 3px;
-      box-shadow: 0 8px 0 rgba(29, 79, 184, .32);
-      transform: translateY(-2px) scale(1.02);
-      position: relative;
-      z-index: 1;
-    }
-
-    .select-opt[aria-selected="true"] {
-      border-color: var(--blue-deep);
-    }
-
-    .select-opt[aria-selected="true"]:focus {
-      background: var(--blue-deep);
-      color: var(--white);
-      border-color: var(--white);
-    }
-
-    .outlet-code {
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: .12em;
-      opacity: .84;
-    }
-
-    #startBtn {
-      font-family: "Baloo 2", sans-serif;
-      font-weight: 800;
-      font-size: clamp(17px, 1.8vw, 26px);
-      padding: .55em 2.4em;
-      background: linear-gradient(180deg, var(--pink-1), var(--pink-2));
-      color: var(--white);
-      border: none;
-      border-radius: 999px;
-      cursor: pointer;
-      box-shadow: 0 6px 0 rgba(150, 30, 60, .4);
-      letter-spacing: .02em;
-    }
-
-    #startBtn:active {
-      transform: translateY(3px);
-      box-shadow: 0 3px 0 rgba(150, 30, 60, .4);
-    }
-
-    #startBtn:disabled {
-      opacity: .45;
-      cursor: default;
-    }
-
-    #setupStatus {
-      color: #EAF1FF;
-      font-weight: 600;
-      font-size: clamp(12px, 1.2vw, 17px);
-      min-height: 1.4em;
     }
 
     /* ---------- Layar signage ---------- */
@@ -561,32 +406,6 @@
       border-radius: 999px;
     }
 
-    #gearBtn {
-      position: fixed;
-      top: 10px;
-      left: 10px;
-      background: rgba(255, 255, 255, .9);
-      color: var(--blue-deep);
-      border: none;
-      border-radius: 999px;
-      padding: 6px 14px;
-      font-family: "Poppins", sans-serif;
-      font-weight: 700;
-      font-size: 14px;
-      opacity: 0;
-      cursor: pointer;
-      transition: opacity .3s;
-      z-index: 10;
-    }
-
-    body.show-cursor #gearBtn {
-      opacity: .9;
-    }
-
-    body:not(.show-cursor) {
-      cursor: none;
-    }
-
     @media (prefers-reduced-motion: reduce) {
       .slide {
         transition: none;
@@ -602,19 +421,7 @@
 
 <body>
 
-  <button id="gearBtn" title="Ganti outlet">Ganti outlet</button>
-
-  <section id="setup" class="screen active">
-    <div class="logo-title"><span class="t1">PROMO</span> <span class="t2">HARI INI</span></div>
-    <div class="setup-card">
-      <label id="setupLabel">Pilih outlet untuk TV ini</label>
-      <div class="outlet-list" id="outletList" role="listbox" aria-labelledby="setupLabel"></div>
-      <button id="startBtn" disabled style="display: none;">Tampilkan Signage</button>
-    </div>
-    <div id="setupStatus">Memuat daftar outlet&hellip;</div>
-  </section>
-
-  <section id="board" class="screen">
+  <section id="board" class="screen active">
     <header>
       <div class="head-pill">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
@@ -659,13 +466,8 @@
       var PROMOS_PER_SLIDE = 3;
       var REFRESH_HOURS = [8, 12, 18];      // jadwal tarik data, WITA
       var TZ = 'Asia/Makassar';             // WITA
-      var STORAGE_KEY = 'phi_outlet_v1';
       var STAGE_W = 1920;
       var STAGE_H = 1080;
-      var MASTER_OUTLETS = Array.from({ length: 27 }, function (_, index) {
-        var number = index + 1;
-        return { kode: 'B' + number, nama: 'Beauty ' + number };
-      }).concat([{ kode: 'ONLINE', nama: 'Online Store' }]);
 
       var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -681,7 +483,7 @@
 
       var state = {
         raw: null,
-        outlet: null,          // {kode, nama} atau {kode:'ALL', nama:'Semua Outlet'}
+        outlet: { kode: 'ALL', nama: 'Semua Outlet' },
         slides: [],
         slideIndex: 0,
         slideTimer: null,
@@ -750,26 +552,6 @@
           .catch(function () {
             state.fetchFailed = true;
             return null; // pertahankan data lama jika ada
-          });
-      }
-
-      function allOutletsFromData() {
-        var map = {};
-        var outlets = MASTER_OUTLETS.concat((state.raw && state.raw.outlets) || []);
-        var promos = (state.raw && state.raw.promos) || [];
-
-        outlets.forEach(function (o) {
-          if (o && o.kode) map[o.kode] = o.nama || o.kode;
-        });
-        promos.forEach(function (p) {
-          (p.outlets || []).forEach(function (o) {
-            if (o && o.kode) map[o.kode] = o.nama || o.kode;
-          });
-        });
-        return Object.keys(map)
-          .map(function (k) { return { kode: k, nama: map[k] }; })
-          .sort(function (a, b) {
-            return a.nama.localeCompare(b.nama, 'id', { numeric: true, sensitivity: 'base' });
           });
       }
 
@@ -1004,216 +786,11 @@
         document.getElementById('dateLine').textContent = fmtDateLong();
       }
 
-      /* ---------- Layar setup: grid outlet ---------- */
-      var outletChoices = [];   // {kode, nama, label}
-      var selectedChoice = null;
-
-      function renderOutletOptions() {
-        var listEl = document.getElementById('outletList');
-        if (!listEl) return;
-        listEl.innerHTML = '';
-        outletChoices.forEach(function (c) {
-          var opt = document.createElement('button');
-          opt.type = 'button';
-          opt.className = 'select-opt';
-          opt.setAttribute('role', 'option');
-          opt.setAttribute('aria-selected', selectedChoice && selectedChoice.kode === c.kode ? 'true' : 'false');
-          opt.setAttribute('aria-label', c.label);
-
-          var name = document.createElement('span');
-          name.className = 'outlet-name';
-          name.textContent = c.nama;
-          opt.appendChild(name);
-
-          if (c.kode !== 'ALL') {
-            var code = document.createElement('span');
-            code.className = 'outlet-code';
-            code.textContent = c.kode;
-            opt.appendChild(code);
-          }
-
-          opt.addEventListener('click', function () { chooseOutlet(c); });
-          listEl.appendChild(opt);
-        });
-      }
-
-      function chooseOutlet(c) {
-        selectedChoice = c;
-        renderOutletOptions();
-        startBoard();
-      }
-
-      function populateOutletSelect() {
-        var status = document.getElementById('setupStatus');
-        var btn = document.getElementById('startBtn');
-
-        outletChoices = [{ kode: 'ALL', nama: 'Semua Outlet', label: 'Semua Outlet' }];
-        allOutletsFromData().forEach(function (o) {
-          var kode = String(o.kode || '').toUpperCase();
-          var nama = String(o.nama || '').toLowerCase();
-          if (kode === 'ALL' || kode === 'SEMUA' || nama === 'semua outlet') return;
-          outletChoices.push({ kode: o.kode, nama: o.nama, label: o.nama + ' (' + o.kode + ')' });
-        });
-
-        if (!selectedChoice || !outletChoices.some(function (c) { return c.kode === selectedChoice.kode; })) {
-          selectedChoice = outletChoices[0];
-        }
-        renderOutletOptions();
-
-        if (state.fetchFailed) {
-          status.textContent = 'Gagal memuat data. Periksa koneksi — mencoba ulang otomatis.';
-          setTimeout(loadForSetup, 15000);
-        } else {
-          status.textContent = '';
-        }
-        btn.disabled = false;
-
-        // Focus the currently selected option to enable remote selection starting from it
-        var listEl = document.getElementById('outletList');
-        if (listEl) {
-          var options = Array.from(listEl.querySelectorAll('.select-opt'));
-          var selectedIdx = outletChoices.findIndex(function (c) { return c.kode === selectedChoice.kode; });
-          var targetOpt = (selectedIdx !== -1 && options[selectedIdx]) ? options[selectedIdx] : options[0];
-          if (targetOpt) {
-            targetOpt.focus();
-            targetOpt.scrollIntoView({ block: 'nearest' });
-          }
-        }
-      }
-
-      function loadForSetup() {
-        fetchPromos().then(populateOutletSelect);
-      }
-
-      // Layar penuh untuk TV toko; wajib dipanggil dari gesture pengguna (klik).
-      function requestFullscreenSafe() {
-        var el = document.documentElement;
-        var already = document.fullscreenElement || document.webkitFullscreenElement;
-        if (already) return;
-        var fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
-        if (!fn) return;
-        try {
-          var p = fn.call(el);
-          if (p && p.catch) p.catch(function () { });
-        } catch (e) { }
-      }
-
-      function startBoard() {
-        if (!selectedChoice) return;
-        requestFullscreenSafe();
-        state.outlet = {
-          kode: selectedChoice.kode,
-          nama: selectedChoice.kode === 'ALL' ? 'Semua Outlet' : selectedChoice.label
-        };
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state.outlet)); } catch (e) { }
-        enterBoard();
-      }
-
       function enterBoard() {
-        document.getElementById('setup').classList.remove('active');
-        document.getElementById('board').classList.add('active');
         document.getElementById('outletLine').textContent = state.outlet.nama;
         state.lastSlotKey = currentSlotKey();
         rebuildSlides();
       }
-
-      function backToSetup() {
-        document.getElementById('board').classList.remove('active');
-        document.getElementById('setup').classList.add('active');
-        if (state.slideTimer) clearInterval(state.slideTimer);
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) { }
-        state.outlet = null;
-        loadForSetup();
-      }
-
-      /* ---------- Kursor & tombol ganti outlet ---------- */
-      var cursorTimer = null;
-      document.addEventListener('mousemove', function () {
-        document.body.classList.add('show-cursor');
-        if (cursorTimer) clearTimeout(cursorTimer);
-        cursorTimer = setTimeout(function () {
-          document.body.classList.remove('show-cursor');
-        }, 4000);
-      });
-
-      document.getElementById('startBtn').addEventListener('click', startBoard);
-      document.getElementById('gearBtn').addEventListener('click', backToSetup);
-
-      function focusOutletInDirection(options, direction) {
-        var currentIndex = options.indexOf(document.activeElement);
-        if (currentIndex === -1) {
-          options[0].focus();
-          return;
-        }
-
-        var currentRect = options[currentIndex].getBoundingClientRect();
-        var currentX = currentRect.left + currentRect.width / 2;
-        var currentY = currentRect.top + currentRect.height / 2;
-        var bestOption = null;
-        var bestScore = Infinity;
-
-        options.forEach(function (option, index) {
-          if (index === currentIndex) return;
-          var rect = option.getBoundingClientRect();
-          var dx = rect.left + rect.width / 2 - currentX;
-          var dy = rect.top + rect.height / 2 - currentY;
-          var isCandidate =
-            (direction === 'left' && dx < -1) ||
-            (direction === 'right' && dx > 1) ||
-            (direction === 'up' && dy < -1) ||
-            (direction === 'down' && dy > 1);
-          if (!isCandidate) return;
-
-          var vertical = direction === 'up' || direction === 'down';
-          var primaryDistance = Math.abs(vertical ? dy : dx);
-          var secondaryDistance = Math.abs(vertical ? dx : dy);
-          var score = primaryDistance + secondaryDistance * 2;
-          if (score < bestScore) {
-            bestScore = score;
-            bestOption = option;
-          }
-        });
-
-        if (bestOption) {
-          bestOption.focus();
-          bestOption.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-        }
-      }
-
-      document.addEventListener('keydown', function (e) {
-        var setup = document.getElementById('setup');
-        if (setup && setup.classList.contains('active')) {
-          var listEl = document.getElementById('outletList');
-          if (!listEl) return;
-
-          var options = Array.from(listEl.querySelectorAll('.select-opt'));
-          if (options.length === 0) return;
-
-          var idx = options.indexOf(document.activeElement);
-          var key = e.key || ({
-            13: 'Enter', 23: 'Enter',
-            37: 'ArrowLeft', 38: 'ArrowUp', 39: 'ArrowRight', 40: 'ArrowDown'
-          })[e.keyCode];
-
-          if (key === 'ArrowLeft' || key === 'ArrowRight' || key === 'ArrowUp' || key === 'ArrowDown') {
-            e.preventDefault();
-            focusOutletInDirection(options, key.replace('Arrow', '').toLowerCase());
-          } else if (key === 'Enter') {
-            e.preventDefault();
-            (options[idx] || options[0]).click();
-          }
-        } else {
-          // Signage/board screen is active
-          var board = document.getElementById('board');
-          if (board && board.classList.contains('active')) {
-            // Allow Backspace / Escape to go back to setup screen on TV remote
-            if (e.key === 'Escape' || e.key === 'Backspace') {
-              e.preventDefault();
-              backToSetup();
-            }
-          }
-        }
-      });
       window.addEventListener('resize', fitStage);
       if (window.visualViewport) window.visualViewport.addEventListener('resize', fitStage);
 
@@ -1234,15 +811,7 @@
       setInterval(tickClock, 1000);
       setInterval(scheduleTick, 30000);
 
-      var saved = null;
-      try { saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); } catch (e) { }
-
-      if (saved && saved.kode) {
-        state.outlet = saved;
-        fetchPromos().then(enterBoard);
-      } else {
-        loadForSetup();
-      }
+      fetchPromos().then(enterBoard);
     })();
   </script>
 </body>

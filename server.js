@@ -6,7 +6,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = 8000;
+const PORT = Number(process.env.PORT) || 8000;
 const UPSTREAM = 'https://promo.beautykendari.id/api/tv/promos/discounts/today';
 const TOKEN = process.env.PROMO_API_TOKEN || 'absgroup-kdi';
 
